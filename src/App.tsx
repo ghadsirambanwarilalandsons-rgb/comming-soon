@@ -129,7 +129,7 @@ export function App() {
                 alt="Ghadsiram Banwarilal & Sons emblem"
                 className="brand-logo"
               />
-              <span className="brand-wordmark">Ghadsiram’s Banwarilal &amp; Sons</span>
+              <span className="brand-wordmark">Ghadsiram Banwarilal &amp; Sons</span>
             </div>
           </header>
 
