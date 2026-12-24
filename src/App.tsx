@@ -3,17 +3,29 @@ import gsap from 'gsap';
 
 const COLLAGE_PHOTOS = [
   {
-    src: '/images/collage-necklace.jpg',
+    webpDesktop: '/images/collage-necklace.webp',
+    webpMobile: '/images/collage-necklace-mobile.webp',
+    fallback: '/images/collage-necklace.jpg',
+    width: 640,
+    height: 853,
     alt: 'Close-up of handcrafted antique 22k gold and uncut Polki Kundan necklace on dark oxblood velvet',
     variant: 'collage-item--tall',
   },
   {
-    src: '/images/collage-hands.jpg',
+    webpDesktop: '/images/collage-hands.webp',
+    webpMobile: '/images/collage-hands-mobile.webp',
+    fallback: '/images/collage-hands.jpg',
+    width: 640,
+    height: 853,
     alt: 'Graceful hand wearing an heirloom antique gold and Polki statement ring against burgundy silk',
     variant: 'collage-item--top',
   },
   {
-    src: '/images/collage-earrings.jpg',
+    webpDesktop: '/images/collage-earrings.webp',
+    webpMobile: '/images/collage-earrings-mobile.webp',
+    fallback: '/images/collage-earrings.jpg',
+    width: 640,
+    height: 853,
     alt: 'Heritage Indian Kundan Polki drop earrings resting on dark maroon silk fabric',
     variant: 'collage-item--bottom',
   },
@@ -33,10 +45,11 @@ export function App() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      // Subtle cinematic campaign photo fade-in & slow pull-back zoom
-      tl.to(
+      // Fast, subtle hero settle (420ms) — visible immediately with zero blank screen
+      tl.fromTo(
         '.hero-photo',
-        { opacity: 1, scale: 1, duration: 2.2, ease: 'power2.out' },
+        { scale: 1.035 },
+        { scale: 1, duration: 0.45, ease: 'power2.out' },
         0,
       )
         .to(
@@ -83,11 +96,24 @@ export function App() {
       >
         {/* Full-bleed luxury jewellery campaign photograph */}
         <div className="hero-photo-layer" aria-hidden="true">
-          <img
-            src="/images/hero-campaign.jpg"
-            alt="Editorial luxury campaign photograph of Indian antique gold and Polki jewellery on dark maroon silk"
-            className="hero-photo"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              media="(max-width: 768px)"
+              srcSet="/images/hero-campaign-mobile.webp"
+            />
+            <source type="image/webp" srcSet="/images/hero-campaign.webp" />
+            <img
+              src="/images/hero-campaign.jpg"
+              alt="Editorial luxury campaign photograph of Indian antique gold and Polki jewellery on dark maroon silk"
+              className="hero-photo"
+              width={1344}
+              height={756}
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+            />
+          </picture>
         </div>
 
         {/* Soft directional shadow wash & analog film grain */}
@@ -133,15 +159,26 @@ export function App() {
 
           <aside className="collage-col" aria-label="Jewellery campaign detail studies">
             {COLLAGE_PHOTOS.map((photo) => (
-              <figure key={photo.src} className={`collage-item ${photo.variant}`}>
+              <figure key={photo.webpDesktop} className={`collage-item ${photo.variant}`}>
                 <div className="collage-media">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="collage-img"
-                    loading="eager"
-                    decoding="async"
-                  />
+                  <picture>
+                    <source
+                      type="image/webp"
+                      media="(max-width: 768px)"
+                      srcSet={photo.webpMobile}
+                    />
+                    <source type="image/webp" srcSet={photo.webpDesktop} />
+                    <img
+                      src={photo.fallback}
+                      alt={photo.alt}
+                      className="collage-img"
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
+                    />
+                  </picture>
                 </div>
               </figure>
             ))}

@@ -63,14 +63,20 @@ body {
   overflow: hidden;
 }
 
+.hero-photo-layer picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 64% 26%;
-  transform: scale(1.06);
-  opacity: 0;
-  will-change: transform, opacity;
+  transform: scale(1);
+  opacity: 1;
+  will-change: transform;
   filter: contrast(1.03) saturate(0.95);
 }
 
@@ -268,6 +274,12 @@ body {
 
 .collage-item--tall .collage-media {
   aspect-ratio: 3 / 4;
+}
+
+.collage-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .collage-img {
