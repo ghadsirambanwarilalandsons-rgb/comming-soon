@@ -97,7 +97,7 @@ export function App() {
         {/* Asymmetrical magazine layout */}
         <div className="editorial-content">
           <header className="brand-header">
-            <span className="brand-wordmark">Ghadsiram Banwarilal &amp; Sons</span>
+            <span className="brand-wordmark">Ghadsiram’s</span>
           </header>
 
           <section className="hero-copy-col" aria-label="Pre-launch announcement">
