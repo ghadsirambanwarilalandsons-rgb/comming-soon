@@ -40,7 +40,7 @@ export function App() {
         0,
       )
         .to(
-          '.brand-wordmark',
+          '.brand-lockup',
           { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' },
           0.18,
         )
@@ -97,7 +97,14 @@ export function App() {
         {/* Asymmetrical magazine layout */}
         <div className="editorial-content">
           <header className="brand-header">
-            <span className="brand-wordmark">Ghadsiram’s</span>
+            <div className="brand-lockup">
+              <img
+                src="/images/ghadsiram-logo-transparent.png"
+                alt="Ghadsiram Banwarilal & Sons emblem"
+                className="brand-logo"
+              />
+              <span className="brand-wordmark">Ghadsiram’s Banwarilal &amp; Sons</span>
+            </div>
           </header>
 
           <section className="hero-copy-col" aria-label="Pre-launch announcement">
