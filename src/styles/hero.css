@@ -1,0 +1,599 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-oxblood-deep);
+  color: var(--ink-ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Outer margin around the rounded editorial frame */
+.page-shell {
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  overflow-x: clip;
+  padding:
+    max(var(--outer-pad), env(safe-area-inset-top))
+    max(var(--outer-pad), env(safe-area-inset-right))
+    max(var(--outer-pad), env(safe-area-inset-bottom))
+    max(var(--outer-pad), env(safe-area-inset-left));
+  background: radial-gradient(ellipse 90% 90% at 50% 45%,
+      #2b1017 0%,
+      var(--bg-oxblood-deep) 100%);
+  display: flex;
+}
+
+/* Thin warm-white rounded rectangular frame inset from viewport edges */
+.editorial-frame {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--outer-radius);
+  border: 1px solid var(--frame-border);
+  overflow: hidden;
+  background-color: var(--bg-oxblood);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+/* Full-bleed hero campaign photography */
+.hero-photo-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 26%;
+  transform: scale(1.06);
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: contrast(1.03) saturate(0.95);
+}
+
+/* Subtle editorial shadow scrim for effortless left-side serif legibility */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(95deg,
+      rgba(28, 9, 14, 0.88) 0%,
+      rgba(42, 15, 22, 0.66) 36%,
+      rgba(42, 15, 22, 0.22) 66%,
+      rgba(20, 7, 11, 0.46) 100%),
+    linear-gradient(180deg,
+      rgba(24, 8, 12, 0.42) 0%,
+      rgba(24, 8, 12, 0) 28%,
+      rgba(24, 8, 12, 0) 70%,
+      rgba(22, 7, 11, 0.62) 100%);
+}
+
+/* Fine analog magazine film grain */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Foreground asymmetrical editorial content grid */
+.editorial-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: var(--inner-pad-y) var(--inner-pad-x);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: clamp(24px, 4vw, 64px);
+}
+
+/* Upper-left refined wordmark */
+.brand-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.25vw, 1.18rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ivory);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Left-side large editorial serif headline + description */
+.hero-copy-col {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vh, 34px);
+  max-width: 540px;
+  padding-top: clamp(8px, 2vh, 24px);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 6.2vw, 6.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--ink-ivory);
+}
+
+.hero-title__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.hero-title__inner {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+}
+
+.hero-description {
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 1.05vw, 1.02rem);
+  font-weight: 300;
+  line-height: 1.72;
+  letter-spacing: 0.015em;
+  color: var(--ink-ivory-soft);
+  max-width: 390px;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.hero-heritage-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.28vw, 1.22rem);
+  line-height: 1.45;
+  letter-spacing: 0.025em;
+  color: rgba(240, 229, 213, 0.88);
+  max-width: 420px;
+  margin-top: clamp(-8px, -1vh, -4px);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* Right-side art-directed editorial collage — tucked cleanly lower-right
+   so the woman's Polki necklace & hand in the hero remain unobstructed */
+.collage-col {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: end;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(96px, clamp(106px, 9.8vw, 146px)));
+  grid-template-rows: auto auto;
+  gap: clamp(9px, 1vw, 14px);
+  align-items: end;
+  padding-bottom: clamp(2px, 0.8vh, 10px);
+}
+
+.collage-item {
+  position: relative;
+  border-radius: 10px;
+  padding: 6px;
+  background-color: var(--collage-bg);
+  border: 1px solid var(--collage-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.collage-item--tall {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: end;
+  transform: translateY(28px);
+}
+
+.collage-item--top {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.collage-item--bottom {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.collage-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: rgba(20, 7, 11, 0.6);
+}
+
+.collage-item--tall .collage-media {
+  aspect-ratio: 3 / 4;
+}
+
+.collage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: contrast(1.02) saturate(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collage-item:hover .collage-img {
+    transform: scale(1.055);
+  }
+}
+
+.collage-item:active .collage-img {
+  transform: scale(1.03);
+}
+
+/* Understated bottom-left pre-launch caption */
+.editorial-footer {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.editorial-footer__rule {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background-color: rgba(240, 229, 213, 0.45);
+}
+
+.editorial-footer__text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.8vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-ivory-muted);
+}
+
+/* -------------------------------------------
+   Tablet Portrait (<= 960px, e.g. 768px)
+------------------------------------------- */
+@media (max-width: 960px) {
+  .page-shell {
+    height: 100dvh;
+    min-height: 100svh;
+  }
+
+  .hero-photo {
+    object-position: 69% 24%;
+  }
+
+  /* Balanced vertical + left editorial wash so both text and necklace glow */
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(24, 8, 12, 0.68) 0%,
+        rgba(38, 13, 20, 0.42) 34%,
+        rgba(28, 9, 14, 0.56) 66%,
+        rgba(20, 6, 10, 0.88) 100%
+      ),
+      linear-gradient(
+        92deg,
+        rgba(24, 8, 12, 0.72) 0%,
+        rgba(38, 13, 20, 0.34) 48%,
+        rgba(24, 8, 12, 0.16) 100%
+      );
+  }
+
+  .editorial-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 0;
+    row-gap: clamp(18px, 2.8vh, 30px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .editorial-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brand-header {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .brand-wordmark {
+    font-size: clamp(0.82rem, 1.8vw, 1rem);
+    letter-spacing: 0.15em;
+  }
+
+  .hero-copy-col {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    align-self: end;
+    padding-top: clamp(20px, 5vh, 52px);
+    padding-bottom: clamp(4px, 1.2vh, 14px);
+    gap: clamp(14px, 2.2vh, 24px);
+    max-width: 520px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.85rem, 9.6vw, 4.9rem);
+    line-height: 0.9;
+  }
+
+  .hero-description {
+    max-width: 400px;
+    font-size: clamp(0.88rem, 1.75vw, 0.98rem);
+    line-height: 1.66;
+  }
+
+  .collage-col {
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+    width: 100%;
+    justify-self: stretch;
+    align-self: end;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: clamp(10px, 2.2vw, 18px);
+    padding-bottom: 0;
+  }
+
+  .collage-item {
+    border-radius: 10px;
+    padding: 6px;
+  }
+
+  .collage-item--tall,
+  .collage-item--top,
+  .collage-item--bottom {
+    grid-column: auto;
+    grid-row: 1;
+    align-self: stretch;
+  }
+
+  /* Match native 3:4 portrait aspect ratio so zero jewellery is cropped */
+  .collage-item--tall .collage-media,
+  .collage-media {
+    aspect-ratio: 3 / 4;
+  }
+
+  .editorial-footer {
+    grid-column: 1;
+    grid-row: 4;
+    min-width: 0;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}
+
+/* -------------------------------------------
+   Standard Mobile Phones (<= 520px — 390px, 375px)
+------------------------------------------- */
+@media (max-width: 520px) {
+  :root {
+    --outer-pad: 10px;
+    --outer-radius: 18px;
+    --inner-pad-x: 20px;
+    --inner-pad-y: 22px;
+  }
+
+  .hero-photo {
+    object-position: 73% 21%;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(24, 8, 12, 0.72) 0%,
+        rgba(38, 13, 20, 0.28) 28%,
+        rgba(26, 9, 14, 0.62) 56%,
+        rgba(18, 6, 10, 0.92) 100%
+      );
+  }
+
+  .editorial-content {
+    row-gap: clamp(14px, 2.1vh, 22px);
+  }
+
+  .brand-wordmark {
+    font-size: clamp(0.7rem, 3.1vw, 0.8rem);
+    letter-spacing: 0.13em;
+    line-height: 1.35;
+  }
+
+  .hero-copy-col {
+    padding-top: clamp(14px, 3vh, 32px);
+    padding-bottom: 0;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(2.45rem, 12.6vw, 3.6rem);
+    line-height: 0.9;
+    letter-spacing: -0.022em;
+  }
+
+  .hero-description {
+    font-size: clamp(0.8125rem, 3.5vw, 0.88rem);
+    line-height: 1.58;
+    max-width: 34ch;
+  }
+
+  .hero-heritage-line {
+    font-size: clamp(0.95rem, 4.1vw, 1.08rem);
+    line-height: 1.4;
+    margin-top: -2px;
+  }
+
+  .collage-col {
+    gap: 8px;
+  }
+
+  .collage-item {
+    padding: 4px;
+    border-radius: 8px;
+  }
+
+  .collage-media {
+    border-radius: 5px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .collage-img {
+    object-position: center center;
+  }
+
+  .editorial-footer {
+    gap: 10px;
+  }
+
+  .editorial-footer__rule {
+    width: 22px;
+  }
+
+  .editorial-footer__text {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* -------------------------------------------
+   Compact Narrow Phones (<= 350px — 320px)
+------------------------------------------- */
+@media (max-width: 350px) {
+  :root {
+    --outer-pad: 8px;
+    --outer-radius: 14px;
+    --inner-pad-x: 15px;
+    --inner-pad-y: 16px;
+  }
+
+  .editorial-content {
+    row-gap: 12px;
+  }
+
+  .brand-wordmark {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 12.8vw, 2.7rem);
+  }
+
+  .hero-description {
+    font-size: 0.78rem;
+    line-height: 1.52;
+  }
+
+  .hero-heritage-line {
+    font-size: 0.9rem;
+    line-height: 1.38;
+  }
+
+  .collage-col {
+    gap: 6px;
+  }
+
+  .collage-item {
+    padding: 3px;
+    border-radius: 7px;
+  }
+
+  .editorial-footer__text {
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* -------------------------------------------
+   Short Landscape Viewports (phones rotated)
+------------------------------------------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .editorial-content {
+    overflow-y: auto;
+    row-gap: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 9vh, 3.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-photo,
+  .brand-wordmark,
+  .hero-title__inner,
+  .hero-description,
+  .hero-heritage-line,
+  .collage-item,
+  .editorial-footer {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .collage-img {
+    transition: none !important;
+  }
+}

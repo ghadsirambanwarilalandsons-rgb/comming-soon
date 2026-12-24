@@ -1,0 +1,21 @@
+:root {
+  /* Luxury editorial oxblood & warm ivory palette */
+  --bg-oxblood: #32141c;
+  --bg-oxblood-deep: #1d0a0f;
+  --ink-ivory: #f0e5d5;
+  --ink-ivory-soft: rgba(240, 229, 213, 0.78);
+  --ink-ivory-muted: rgba(240, 229, 213, 0.58);
+  --frame-border: rgba(240, 229, 213, 0.34);
+  --collage-bg: rgba(24, 9, 13, 0.42);
+  --collage-border: rgba(240, 229, 213, 0.22);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Baskerville', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Frame geometry */
+  --outer-pad: clamp(12px, 2vw, 28px);
+  --outer-radius: clamp(16px, 2vw, 26px);
+  --inner-pad-x: clamp(22px, 4.4vw, 68px);
+  --inner-pad-y: clamp(22px, 3.8vh, 48px);
+}
